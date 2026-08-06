@@ -1,5 +1,6 @@
 
-import User from "@models/user.model";
+import { NotFoundError, UnauthorizedError } from "../config/utils/AppError";
+import User from "../models/user.model";
 import { Request, Response } from "express";
 export const createUser = async (
   req: Request,
@@ -10,5 +11,5 @@ export const createUser = async (
 };
 
 export const getUsers = (req: Request, res: Response): void => {
-  res.json({ message: "Users fetched" });
+  res.status(200).json({ message: "Get all user" });
 };
