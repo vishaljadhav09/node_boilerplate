@@ -1,6 +1,7 @@
 import { ErrorRequestHandler, Request, Response, NextFunction } from "express";
 import { ZodError } from "zod";
 import { AppError } from "../config/utils/AppError";
+import { logger } from "../config/utils/logger";
 export const globalErrorHandler: ErrorRequestHandler = (
   err: Error,
   req: Request,
@@ -35,6 +36,7 @@ export const globalErrorHandler: ErrorRequestHandler = (
 //       `Handled: ${err.message}`,
 //     );
 //   }
+logger.error({ err, path: req.url, method: req.method }, err.message || 'Internal Server Error');
   res.status(statusCode).json({
     // status: statusCode >= 500 ? "error" : "fail",
     message:
